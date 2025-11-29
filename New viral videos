@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viral Video Hub</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#111;
+  color:white;
+}
+header{
+  padding:15px 20px;
+  background:black;
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:0 2px 8px rgba(255,255,255,0.1);
+}
+.logo{
+  font-size:22px;
+  font-weight:700;
+  color:#ff2e63;
+}
+.searchbox input{
+  padding:8px 12px;
+  border-radius:6px;
+  border:none;
+  width:180px;
+  outline:none;
+}
+.categories{
+  padding:10px 15px;
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+}
+.categories div{
+  background:#222;
+  padding:8px 15px;
+  border-radius:20px;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.categories div:hover{
+  background:#ff2e63;
+}
+.grid{
+  padding:15px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(220px,1fr));
+  gap:15px;
+}
+.card{
+  background:#1b1b1b;
+  border-radius:10px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:0.2s;
+}
+.card:hover{
+  transform:scale(1.03);
+}
+.card img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+}
+.card-title{
+  padding:10px;
+  font-size:15px;
+}
+.lightbox{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.9);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+.lightbox iframe{
+  width:90%;
+  height:70%;
+  border:none;
+}
+.close{
+  position:absolute;
+  top:20px;
+  right:30px;
+  font-size:30px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ViralVideoHub🔥</div>
+  <div class="searchbox">
+    <input type="text" placeholder="Search videos…">
+  </div>
+</header>
+
+<div class="categories">
+  <div>Trending</div>
+  <div>Funny</div>
+  <div>Romantic</div>
+  <div>Tech</div>
+  <div>Gaming</div>
+  <div>Motivation</div>
+  <div>News</div>
+</div>
+
+<div class="grid">
+
+  <!-- Video 1 -->
+  <div class="card" onclick="openVideo('https://www.youtube.com/embed/ScMzIvxBSi4')">
+    <img src="https://img.youtube.com/vi/ScMzIvxBSi4/hqdefault.jpg">
+    <div class="card-title">Funny Viral Clip 😂</div>
+  </div>
+
+  <!-- Video 2 -->
+  <div class="card" onclick="openVideo('https://www.youtube.com/embed/zpOULjyy-n8')">
+    <img src="https://img.youtube.com/vi/zpOULjyy-n8/hqdefault.jpg">
+    <div class="card-title">Heart Touching Moment ❤️</div>
+  </div>
+
+  <!-- Video 3 -->
+  <div class="card" onclick="openVideo('https://www.youtube.com/embed/dQw4w9WgXcQ')">
+    <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg">
+    <div class="card-title">Trending Viral Dance 🔥</div>
+  </div>
+
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <span class="close" onclick="closeVideo()">✖</span>
+  <iframe id="videoFrame"></iframe>
+</div>
+
+<script>
+function openVideo(url){
+  document.getElementById('lightbox').style.display = 'flex';
+  document.getElementById('videoFrame').src = url;
+}
+function closeVideo(){
+  document.getElementById('lightbox').style.display = 'none';
+  document.getElementById('videoFrame').src = '';
+}
+</script>
+
+</body>
+</html>
